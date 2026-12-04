@@ -220,3 +220,7 @@ __marimo__/
 *.pyc
 venv/
 .venv/
+
+
+# 사용자 문서 GitHub 저장x
+/uploads/

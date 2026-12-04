@@ -26,6 +26,8 @@ from app.schemas.document import (
 
 import logging, re
 
+from app.services.document_service import process_document
+
 from pydantic import BaseModel, Field
 from sqlalchemy import select, delete
 from sqlalchemy.exc import SQLAlchemyError
@@ -404,3 +406,28 @@ def assign_many_documents_to_group(
         raise HTTPException(500, "문서 일괄 그룹 지정에 실패했습니다.") from exc
 
     return {"group_id": group_id, "updated_count": len(ids) }
+
+
+@router.post("/{document_id}/process")
+def process_uploaded_document(
+    document_id: int,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user)
+):
+    """
+    기존에 업로드된 PDF 문서를 처리하는 API.
+
+    1. JWT로 인증된 사용자만 접근
+    2. 사용자의 문서인지 검증
+    3. PDF 텍스트 추출
+    4. 텍스트 청킹
+    5. MySQL에 청크 저장
+
+    실제 처리 로직은 document_service에 위임한다.
+    """
+
+    return process_document(
+        db=db,
+        document_id=document_id,
+        user_id=current_user.user_id
+    )
