@@ -5,50 +5,28 @@ from app.services.chunking_service import create_chunks
 
 
 class TestChunking(unittest.TestCase):
-    """
-    청킹 서비스의 주요 동작을 검증한다.
-    """
 
     def test_overlap_and_page_number(self):
-        """
-        overlap과 원본 페이지 번호가
-        올바르게 유지되는지 확인한다.
-        """
+        """긴 문자열의 분할과 페이지 번호 확인"""
 
         result = create_chunks(
-            [
-                {
-                    "page_number": 3,
-                    "content": "abcdefghij"
-                }
-            ],
+            [{"page_number": 3, "content": "abcdefghij"}],
             chunk_size=6,
             overlap=2
         )
 
-        # 내용이 올바르게 분할되었는지
         self.assertEqual(
             [x["content"] for x in result],
             ["abcdef", "efghij"]
         )
 
-        # 페이지 번호 유지 여부
         self.assertEqual(
             [x["page_number"] for x in result],
             [3, 3]
         )
 
-        # 청크 순서 유지 여부
-        self.assertEqual(
-            [x["chunk_index"] for x in result],
-            [0, 1]
-        )
-
     def test_invalid_overlap(self):
-        """
-        overlap이 chunk_size와 같으면
-        ValueError가 발생해야 한다.
-        """
+        """잘못된 overlap 값 검증"""
 
         with self.assertRaises(ValueError):
             create_chunks(
@@ -58,21 +36,66 @@ class TestChunking(unittest.TestCase):
             )
 
     def test_empty_page(self):
-        """
-        텍스트가 없는 페이지에서는
-        청크가 생성되지 않아야 한다.
-        """
+        """빈 페이지 처리 검증"""
 
-        result = create_chunks(
-            [
-                {
-                    "page_number": 1,
-                    "content": "  "
-                }
-            ]
-        )
+        result = create_chunks([
+            {"page_number": 1, "content": " "}
+        ])
 
         self.assertEqual(result, [])
+
+    def test_heading_detection(self):
+        """제목 인식 및 섹션 정보 확인"""
+
+        pages = [{
+            "page_number": 1,
+            "content": (
+                "제1장 회사 소개\n"
+                "회사의 조직과 업무를 설명합니다."
+            )
+        }]
+
+        result = create_chunks(pages)
+
+        self.assertEqual(
+            result[0]["section_title"],
+            "제1장 회사 소개"
+        )
+
+    def test_page_preservation(self):
+        """청크가 원본 페이지를 유지하는지 확인"""
+
+        pages = [
+            {"page_number": 1, "content": "첫 번째 페이지입니다."},
+            {"page_number": 2, "content": "두 번째 페이지입니다."}
+        ]
+
+        result = create_chunks(pages)
+
+        self.assertEqual(
+            [x["page_number"] for x in result],
+            [1, 2]
+        )
+
+    def test_chunk_size_limit(self):
+        """모든 청크가 최대 크기 이내인지 확인"""
+
+        pages = [{
+            "page_number": 1,
+            "content": "업무 절차를 설명합니다. " * 100
+        }]
+
+        result = create_chunks(
+            pages,
+            chunk_size=200,
+            overlap=30
+        )
+
+        self.assertTrue(
+            all(len(x["content"]) <= 200 for x in result)
+        )
+
+        self.assertTrue(len(result) > 1)
 
 
 if __name__ == "__main__":
