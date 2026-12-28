@@ -1,0 +1,58 @@
+{
+  "pipeline_version": "pdfplumber_v6_2_preprocessing_final",
+  "reference_checks": {
+    "문서별 페이지 수": true,
+    "클리핑 결과": true,
+    "대표 페이지": true,
+    "정보처리기사 클리핑 및 표": true,
+    "병합 복원 99/99": true,
+    "통합 검토 44/44": true,
+    "헤더 분포": true,
+    "Markdown 43개 / 보존 1개": true,
+    "표 통합 43 / 원본 유지 56": true,
+    "블록 수 9842 → 9364": true,
+    "본문 통합 보존 검증": true,
+    "학습 항목 001~324": true
+  },
+  "use_inferred_header": true,
+  "created_at": "2026-12-28T23:10:18.277201",
+  "pdfplumber_version": "0.11.11",
+  "pandas_version": "3.1.2",
+  "document_count": 7,
+  "page_count": 209,
+  "original_blocks": 9842,
+  "integrated_blocks": 9364,
+  "table_candidates": 99,
+  "integrated_tables": 43,
+  "regression_passed": true,
+  "source_files": [
+    {
+      "filename": "367664b8150d41f49b5139c5c9d55f08.pdf",
+      "sha256": "6ecff4d7a065238a34487bcf35cb8fe7ca0a9c43e0bd0eb23813581d7c7716e3"
+    },
+    {
+      "filename": "65f9590b27594b4f8c7303d683f266e3.pdf",
+      "sha256": "d50000883f93741ed87abacec8a06cea89e6f21a79a4b2113734692a1a04422e"
+    },
+    {
+      "filename": "7ef087ae327946488f4deec0c9656fb0.pdf",
+      "sha256": "aece8be227454734fc9f2fbd36fce1cb1483e5c4159b8a2bc509399d1699bcd8"
+    },
+    {
+      "filename": "95c4b320eaf443d99c8279ea91679fb3.pdf",
+      "sha256": "cf3be37801141c2949169d805c0db356a04c17a79cfb534e097ced50b6da905f"
+    },
+    {
+      "filename": "9e7a2a91642847ffb7e60fcaed387032.pdf",
+      "sha256": "57004ce7929144964911f6e92e8f9bf07f599492409cda45731c93b59d734a06"
+    },
+    {
+      "filename": "cc7afdaf26804cdcb633054a98f53b81.pdf",
+      "sha256": "d1b84725083e0627b20996c220fc09e9930c5c21c4745e8267ed1411adf43f84"
+    },
+    {
+      "filename": "핵심요약집_2026_정보처리기사필기핵심요약.pdf",
+      "sha256": "b98cde32a7f7ce39ca1e0cac7eda8be2b2ebbfb5e9639b32618bce6416fe13f6"
+    }
+  ]
+}
